@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium colour palette */
+    --paper: #F6F1E8;
+    --paper-deep: #EDE7DC;
+    --forest: #2A5246;
+    --terracotta: #C4705A;
+    --charcoal: #1A1A1A;
+    --warm-grey: #6B655D;
+    --cream: #F6F1E8;
+    
+    /* shadcn variables */
+    --background: 42 30% 94%;
+    --foreground: 0 0% 10%;
+    --card: 42 24% 90%;
+    --card-foreground: 0 0% 10%;
+    --popover: 42 30% 94%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 160 32% 24%;
+    --primary-foreground: 42 30% 94%;
+    --secondary: 42 24% 90%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 42 24% 90%;
+    --muted-foreground: 38 8% 39%;
+    --accent: 160 32% 24%;
+    --accent-foreground: 42 30% 94%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 15% 85%;
+    --input: 42 15% 85%;
+    --ring: 160 32% 24%;
+    --radius: 1.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#F6F1E8] text-[#1A1A1A] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Grain overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Typography utilities */
+.heading-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.text-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-8 py-4 bg-[#2A5246] text-[#F6F1E8] font-semibold rounded-full transition-all duration-300;
+}
+
+.btn-primary:hover {
+  @apply bg-[#1e3d33] transform -translate-y-0.5;
+  box-shadow: 0 12px 30px rgba(42, 82, 70, 0.25);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-[#1A1A1A] text-[#1A1A1A] font-semibold rounded-full transition-all duration-300;
+}
+
+.btn-secondary:hover {
+  @apply bg-[#1A1A1A] text-[#F6F1E8];
+}
+
+/* Card styles */
+.card-offer {
+  @apply bg-[#EDE7DC] rounded-3xl p-8 transition-all duration-300;
+}
+
+.card-offer:hover {
+  @apply transform -translate-y-1;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* Image warm filter */
+.warm-filter {
+  filter: saturate(0.9) contrast(0.97);
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F1E8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A5246;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e3d33;
+}

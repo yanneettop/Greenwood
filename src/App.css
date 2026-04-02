@@ -1,0 +1,83 @@
+/* App-specific styles */
+
+/* Focus states for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2A5246;
+  outline-offset: 2px;
+}
+
+/* Button ripple effect */
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.btn-primary:active::after,
+.btn-secondary:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* Smooth image hover */
+img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Card hover lift */
+.card-offer {
+  will-change: transform;
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 640px) {
+  .heading-display {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  
+  .heading-section {
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .btn-primary {
+    border: 2px solid currentColor;
+  }
+  
+  .card-offer {
+    border: 2px solid #1A1A1A;
+  }
+}
+
+/* Print styles */
+@media print {
+  .grain-overlay,
+  header,
+  footer {
+    display: none;
+  }
+  
+  section {
+    break-inside: avoid;
+  }
+}
